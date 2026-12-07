@@ -89,7 +89,7 @@ function validateEnquiry(input) {
   return { name, email, phone, interest, message, source, requestedDocuments: document === 'both' ? ['brochure', 'price-sheet'] : [document] };
 }
 
-function checkRequest(req, siteOrigin) {
+function checkRequestOrigin(req, siteOrigin) {
   const host = req.headers.host || '';
   if (siteOrigin) {
     if (host !== new URL(siteOrigin).host) throw error(403, 'Please use the ELARA website address.');
@@ -97,7 +97,6 @@ function checkRequest(req, siteOrigin) {
     throw error(403, 'This application is available on localhost only.');
   }
   if (req.headers.origin && req.headers.origin !== (siteOrigin || `http://${host}`)) throw error(403, 'Please submit this request from the ELARA website.');
-  if (['cross-site', 'same-site'].includes(req.headers['sec-fetch-site'])) throw error(403, 'Please open the ELARA website directly.');
 }
 
 function tokenHash(token) { return createHash('sha256').update(token).digest('hex'); }
@@ -218,10 +217,15 @@ export async function createElaraHandler({
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     try {
-      checkRequest(req, siteOrigin);
+      checkRequestOrigin(req, siteOrigin);
       const url = new URL(req.url, siteOrigin || `http://${req.headers.host}`);
       const pathname = decodeURIComponent(url.pathname);
       const method = req.method;
+      const isCrmPage = /^\/CRM\/112026\/?$/i.test(pathname) && ['GET', 'HEAD'].includes(method);
+      if (['cross-site', 'same-site'].includes(req.headers['sec-fetch-site'])) {
+        const isDocumentNavigation = req.headers['sec-fetch-mode'] === 'navigate' && req.headers['sec-fetch-dest'] === 'document';
+        if (!isCrmPage || !isDocumentNavigation) throw error(403, 'Please open the ELARA website directly.');
+      }
 
       if (pathname === '/api/crm/login' && method === 'POST') {
         const input = await readJson(req);
@@ -237,7 +241,7 @@ export async function createElaraHandler({
       }
       if (pathname === '/api/leads' || pathname.startsWith('/api/leads/')) await crmAuth.require(req);
 
-      if (/^\/CRM\/112026\/?$/i.test(pathname) && ['GET', 'HEAD'].includes(method)) {
+      if (isCrmPage) {
         res.setHeader('Cache-Control', 'private, no-store');
         res.setHeader('X-Robots-Tag', 'noindex, nofollow');
         if (pathname !== '/CRM/112026') {

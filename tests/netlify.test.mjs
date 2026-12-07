@@ -113,6 +113,36 @@ test('Netlify CRM deep link serves sign-in and persists secure sessions across f
   assert.match(await (await app.request('/CRM/112026', { headers: { Cookie: cookie } })).text(), /CRM SIGN-IN/);
 });
 
+test('Netlify allows external top-level CRM links while retaining request protections', async t => {
+  const app = await fixture(t);
+  const crm = '/CRM/112026';
+  const navigation = { 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Dest': 'document' };
+  for (const site of ['cross-site', 'same-site']) {
+    const headers = { ...navigation, 'Sec-Fetch-Site': site };
+    const page = await app.request(crm, { headers });
+    assert.equal(page.status, 200, site);
+    assert.match(await page.text(), /CRM SIGN-IN/);
+    assert.match(page.headers.get('cache-control'), /no-store/);
+    const head = await app.request(crm, { method: 'HEAD', headers });
+    assert.equal(head.status, 200, site);
+    assert.equal(await head.text(), '');
+    const alias = await app.request('/crm/112026/', { headers });
+    assert.equal(alias.status, 308);
+    assert.equal(alias.headers.get('location'), crm);
+  }
+
+  const headers = { ...navigation, 'Sec-Fetch-Site': 'cross-site' };
+  for (const [pathname, init] of [
+    [crm, { headers: { ...headers, 'Sec-Fetch-Dest': 'iframe' } }],
+    [crm, { headers: { ...headers, 'Sec-Fetch-Mode': 'cors', 'Sec-Fetch-Dest': 'empty' } }],
+    [crm, { headers: { ...headers, Origin: 'https://foreign.example' } }],
+    [crm, { method: 'POST', headers }],
+    ['/api/leads', { headers }],
+  ]) {
+    assert.equal((await app.request(pathname, init)).status, 403, JSON.stringify([pathname, init]));
+  }
+});
+
 test('Netlify enquiries, lead edits and download grants survive cold starts', async t => {
   const app = await fixture(t);
   const response = await app.json('/api/enquiries', enquiry);
