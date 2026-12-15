@@ -20,6 +20,11 @@ test('Netlify build keeps protected HTML, documents and local state out of the C
     assert.doesNotMatch(entry.replaceAll('\\', '/'), /(^|\/)(crm\.html|crm-login\.html|data|private|\.env|crm-auth\.json)(\/|$)|\.pdf$/i);
   }
   assert.ok((await stat(path.join(root, 'dist/assets/elara-logo.png'))).size > 0);
+  for (const film of ['the-signature', 'first-light']) {
+    for (const extension of ['mp4', 'webp']) {
+      assert.ok((await stat(path.join(root, 'dist/assets/films', `${film}.${extension}`))).size > 0);
+    }
+  }
   assert.deepEqual(config, { path: '/*', preferStatic: true });
   const toml = await readFile(path.join(root, 'netlify.toml'), 'utf8');
   assert.match(toml, /publish = "dist"/);

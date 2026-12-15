@@ -53,10 +53,14 @@ test('enquiry capture, gated files, durable CRM and local request protections', 
   });
 
   await t.test('rejects incomplete or oversized forms without creating records', async () => {
-    const response = await post({ ...validEnquiry, email: 'invalid', phone: '123', consent: false });
+    const response = await post({ ...validEnquiry, email: 'invalid', phone: '123', document: 'unknown', consent: false });
     assert.equal(response.status, 422);
     const { fields } = await response.json();
-    assert.ok(fields.email && fields.phone && fields.consent);
+    assert.ok(fields.email && fields.phone && fields.document && fields.consent);
+    const invalidTypes = await post({ ...validEnquiry, email: false, document: [] });
+    assert.equal(invalidTypes.status, 422);
+    const { fields: invalidTypeFields } = await invalidTypes.json();
+    assert.ok(invalidTypeFields.email && invalidTypeFields.document);
     assert.equal((await post({ ...validEnquiry, message: 'x'.repeat(33000) })).status, 413);
     assert.equal((await fetch(`${base}/api/enquiries`, { method: 'POST', body: 'hello' })).status, 415);
     assert.deepEqual((await (await crmFetch(`${base}/api/leads`)).json()).leads, []);
@@ -159,6 +163,38 @@ test('enquiry capture, gated files, durable CRM and local request protections', 
     assert.equal(lead.status, 'Contacted');
     assert.equal(lead.notes, '=HYPERLINK("unsafe")');
     assert.equal((await fetch(base + created.downloads[0].url)).status, 200);
+  });
+
+  await t.test('captures short enquiries and only issues downloads for requested documents', async () => {
+    const callback = {
+      name: 'Callback Visitor', phone: validEnquiry.phone, consent: true,
+      interest: 'General enquiry', source: 'Sunrise hero sales contact',
+    };
+    const response = await post(callback);
+    assert.equal(response.status, 201);
+    const { lead, downloads } = await response.json();
+    assert.equal(lead.email, '');
+    assert.equal(lead.interest, callback.interest);
+    assert.equal(lead.source, callback.source);
+    assert.deepEqual(lead.requestedDocuments, []);
+    assert.deepEqual(downloads, []);
+
+    const pricing = await post({ ...callback, name: 'Pricing Visitor', interest: 'Price & availability', email: '', document: '' });
+    assert.equal(pricing.status, 201);
+    assert.deepEqual((await pricing.json()).downloads, []);
+
+    const brochureResponse = await post({ ...callback, name: 'Brochure Visitor', interest: 'Request brochure', document: 'brochure' });
+    assert.equal(brochureResponse.status, 201);
+    const brochureEnquiry = await brochureResponse.json();
+    assert.deepEqual(brochureEnquiry.lead.requestedDocuments, ['brochure']);
+    assert.deepEqual(brochureEnquiry.downloads.map(download => download.document), ['brochure']);
+    assert.equal((await fetch(base + brochureEnquiry.downloads[0].url)).status, 200);
+
+    const records = (await (await crmFetch(`${base}/api/leads`)).json()).leads;
+    assert.deepEqual(records.find(record => record.id === lead.id), lead);
+    const exportResponse = await crmFetch(`${base}/api/leads/export`);
+    assert.equal(exportResponse.status, 200);
+    assert.match(await exportResponse.text(), /"Callback Visitor","",/);
   });
 
   await t.test('rejects expired grants', async () => {

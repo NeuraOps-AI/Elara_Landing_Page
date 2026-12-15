@@ -8,7 +8,7 @@ const BODY_LIMIT = 32 * 1024;
 // Keep the same tested application routes on localhost and on Netlify.
 // The adapter never starts a listening server or writes to the function filesystem.
 export async function createNetlifyHandler({
-  blobStore, crmPassword, publicDir, documentsDir, localDataDir,
+  blobStore, crmPassword, publicDir, landingDir, documentsDir, localDataDir,
   siteOrigin = 'https://elaravillas.com', namespace = 'production', sessionNamespace = 'current',
 }) {
   const createStore = (key, initial, options) => localDataDir
@@ -23,7 +23,7 @@ export async function createNetlifyHandler({
   });
   const authStore = await createStore(`${namespace}/auth/${sessionNamespace}`, { sessions: {}, attempts: {} });
   const app = await createElaraHandler({
-    databaseStore, authStore, crmPassword, publicDir, documentsDir, dataDir: null,
+    databaseStore, authStore, crmPassword, publicDir, landingDir, documentsDir, dataDir: null,
     siteOrigin, storageName: localDataDir ? 'netlify-dev-local' : 'netlify-blobs',
   });
   const invoke = serverless(app, {

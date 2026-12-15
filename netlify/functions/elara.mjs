@@ -32,6 +32,7 @@ export default async function handler(request, context) {
         localDataDir,
         crmPassword: process.env.CRM_PASSWORD,
         publicDir: path.join(process.cwd(), 'public'),
+        landingDir: path.join(process.cwd(), 'landingpage'),
         documentsDir: path.join(process.cwd(), 'private'),
         siteOrigin: origin, namespace, sessionNamespace,
       });

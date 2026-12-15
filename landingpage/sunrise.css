@@ -1,0 +1,378 @@
+/* ELARA's morning composition. Scene geometry lives in sunrise-scene.js. */
+:root{--paper:#fbf3e8;--ink:#203c2e;--muted:#797368;--accent:#224c35;--line:#ded5c6;--forest:#224c35;--clay:#b07a30;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body::before{display:none}h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-2px}h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:#a56c19}::selection{background:#e7d4aa;color:#1c3929}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#aa782d}.wrap{max-width:1536px;width:calc(100% - 128px)}
+
+/* Carry the morning palette into the existing project sections and forms. */
+.section-heading h2 em,.location-copy h2 em{font-family:var(--serif);font-style:italic;color:#a56c19}.button-dark{background:#234c35}.button-dark:hover{background:#173b28}.gallery-note{background:#eee3cd}.gallery-note p em{color:#9b742b}.location-section{background:#efe7d8}.location-copy>p:not(.eyebrow),.section-heading>p{color:#797365}.enquiry-intro{background:#234c35}.download-card,.price-card{background:#f5eddf;border-color:#e1d6c4}.enquiry-form-panel{background:#f5eddf}.site-footer .developer img{filter:brightness(.5)}.field input,.field select,.field textarea{background:#fffaf2;border-color:#dcd4c3}.field input:focus,.field select:focus,.field textarea:focus{border-color:#a88a58}.consent input{accent-color:#234c35}dialog,.dialog-close{background:#fbf5eb}.success-downloads>a,.success-icon{background:#e8ecdc}.success-downloads>a:hover{background:#dce5cc}.toast{background:#234c35}.modal-brand{color:#8f733e}.enquiry-dialog h2 em{color:#a56c19}.form-error{background:#f9e8df}.footer-brand img{filter:brightness(.5)}
+
+/* The header, the rendering and the film strip share the same page margins. */
+:root { --masthead-height: clamp(92px, 11.5svh, 112px); }
+.sunrise-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  min-height: var(--masthead-height);
+  border-bottom: 1px solid var(--line);
+}
+.sunrise-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: start;
+  font-size: clamp(32px, 2.65vw, 38px);
+}
+.brand-sun { width: 1.9em; height: .82em; stroke: #b17a2e; stroke-width: 1.45; }
+.brand-name { font: 500 1em/1 var(--serif); letter-spacing: .105em; margin-right: -.105em; }
+.brand-byline { font: 600 7px/1.4 var(--sans); letter-spacing: .25em; margin-top: 3px; }
+.developer-brand, .sunrise-navigation button, .mobile-nav button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+.developer-brand { justify-self: end; }
+.developer-brand img {
+  object-fit: contain;
+  width: clamp(48px, 4vw, 62px);
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(20%) sepia(19%) saturate(1211%) hue-rotate(93deg) brightness(91%);
+}
+.sunrise-navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 54px);
+  font-size: clamp(12px, .94vw, 14px);
+  font-weight: 500;
+}
+.sunrise-navigation :is(a, button), .mobile-nav :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  transition: color .2s;
+}
+.sunrise-navigation :is(a, button):hover, .mobile-nav :is(a, button):hover { color: #926323; }
+.sunrise-navigation button, .mobile-nav button { font-weight: 700; }
+.sunrise-navigation svg, .mobile-nav svg { width: 15px; height: 15px; stroke-width: 1.8; }
+
+/* The DOM image determines the exact frame used by the animated canvas. */
+.sunrise-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  min-height: min(calc(100svh - var(--masthead-height)), 68vw, 1050px);
+  isolation: isolate;
+}
+.sunrise-visual {
+  --villa-left: max(40%, calc(50% - 190px));
+  grid-area: 1 / 1;
+  position: relative;
+  min-height: min(40vw, 820px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.sunrise-villas {
+  position: absolute;
+  left: var(--villa-left);
+  bottom: 0;
+  height: clamp(40vw, 96%, 48vw);
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+#sunrise-canvas, .sunrise-sky, .sunrise-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sunrise-hero[data-scene-ready="true"] :is(.sunrise-villas, .fallback-sun) { opacity: 0; }
+.sunrise-edge {
+  background:
+    linear-gradient(90deg, var(--paper) var(--villa-left), transparent calc(var(--villa-left) + 7%)),
+    linear-gradient(180deg, var(--paper), transparent 22%, transparent 93%, var(--paper));
+}
+.fallback-sun {
+  position: absolute;
+  width: clamp(64px, 7vw, 118px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 74%;
+  top: 12%;
+  background: radial-gradient(circle, #fffaf0 0%, #fff3cb 45%, #f4cb8ba8 76%, #edbf7200 100%);
+  box-shadow: 0 0 18px 3px #fff0c240, 0 0 55px 17px #f4c17a1a;
+}
+
+/* Golden sunlight stays close to the sun instead of washing over the villas. */
+.sunrise-sky {
+  background: radial-gradient(ellipse at 73% 38%, #f8cc8d45 0, #f4d8b733 20%, transparent 54%),
+    linear-gradient(105deg, #fbf3e8 26%, #fbeee0 72%, #f7e8d8);
+}
+/* These opacities follow the scene clock; there is no independent CSS timer. */
+.sunrise-sky::before,
+.sunrise-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.sunrise-sky::before {
+  background: radial-gradient(ellipse at 74% 67%, #efbea16b 0%, transparent 42%),
+    linear-gradient(105deg, #fbf3e8 27%, #d6d9df 60%, #b5c5d9);
+}
+.sunrise-sky::after {
+  background: radial-gradient(ellipse at 73% 49%, #efb66f66 0%, #f0cda633 27%, transparent 57%);
+}
+.sunrise-hero[data-scene-ready="true"] .sunrise-sky::before { opacity: var(--dawn-opacity, 0); }
+.sunrise-hero[data-scene-ready="true"] .sunrise-sky::after { opacity: var(--golden-opacity, 0); }
+
+.sunrise-content {
+  grid-area: 1 / 1;
+  position: relative;
+  align-self: center;
+  padding-block: 42px 56px;
+}
+.sunrise-eyebrow {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: clamp(18px, 1.65vw, 30px);
+  color: #796036;
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  font-weight: 600;
+}
+.sunrise-eyebrow::before, .sunrise-eyebrow::after {
+  width: 36px;
+  height: 1px;
+  background: #b48d51;
+}
+.sunrise-eyebrow::before { content: ""; }
+.sunrise-content h1 {
+  font-size: clamp(62px, 7.25vw, 118px);
+  line-height: .98;
+  letter-spacing: -.04em;
+  margin-left: -.035em;
+}
+.sunrise-content h1 em { color: #966a30; white-space: nowrap; }
+.sunrise-description {
+  margin-top: clamp(24px, 2.25vw, 36px);
+  font-size: clamp(14px, 1.17vw, 18px);
+  line-height: 1.6;
+  color: #4f5a4e;
+}
+.sunrise-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1vw, 16px);
+  margin-top: clamp(24px, 2.25vw, 36px);
+  width: min(100%, clamp(310px, 31vw, 396px));
+}
+.sunrise-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.2vw, 20px);
+  min-height: clamp(50px, 4.1vw, 58px);
+  padding: 12px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--forest);
+  font-size: clamp(12.5px, 1vw, 14px);
+  font-weight: 600;
+  letter-spacing: .015em;
+  line-height: 1.4;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.sunrise-actions svg { width: 18px; height: 18px; stroke-width: 1.65; }
+.sunrise-primary { color: #fffaf1; background: var(--forest); }
+.sunrise-secondary { color: var(--forest); background: var(--paper); }
+.sunrise-primary:hover { background: #143825; border-color: #143825; }
+.sunrise-secondary:hover { background: #ede8d9; }
+.sunrise-actions button:active { transform: translateY(1px); }
+
+.sunrise-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block: clamp(16px, 2.3svh, 28px);
+  border-bottom: 1px solid var(--line);
+}
+.sunrise-film {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font: 500 24px/1 var(--serif);
+  min-height: 44px;
+}
+.sunrise-film small {
+  display: block;
+  margin-top: 7px;
+  font: 600 10px/1.3 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #796036;
+}
+.sunrise-film-poster {
+  display: grid;
+  position: relative;
+  place-items: center;
+  overflow: hidden;
+  width: 94px;
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.sunrise-film-poster img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: .78;
+  transition: opacity .25s, transform .4s;
+}
+.sunrise-film-poster svg {
+  position: relative;
+  width: 29px;
+  height: 29px;
+  padding: 6px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  color: white;
+  fill: currentColor;
+  background: #15312155;
+}
+.sunrise-film:hover img { opacity: 1; transform: scale(1.06); }
+.scene-controls { display: flex; align-items: center; gap: 24px; }
+.scene-controls button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  color: #475947;
+  background: none;
+  font-size: 12px;
+  font-weight: 500;
+}
+.scene-controls button:hover { color: #926323; }
+.scene-controls button:disabled { visibility: hidden; }
+.scene-controls svg { width: 18px; height: 18px; stroke-width: 1.75; }
+.scene-controls button[hidden], .motion-play, #toggle-motion[aria-pressed="true"] .motion-pause { display: none; }
+#toggle-motion[aria-pressed="true"] .motion-play { display: block; }
+
+@media (min-width: 1800px) {
+  .sunrise-villas { height: min(96%, 930px); }
+}
+@media (max-width: 990px) {
+  .sunrise-navigation { gap: 20px; }
+  .sunrise-visual { --villa-left: 44%; }
+  .sunrise-actions { width: min(310px, 39vw); }
+  .sunrise-actions button { gap: 8px; }
+}
+@media (min-width: 741px) and (max-height: 600px) {
+  :root { --masthead-height: 80px; }
+  .sunrise-brand { font-size: 29px; }
+  .sunrise-content { padding-block: 26px; }
+  .sunrise-bottom { padding-block: 10px; }
+  .sunrise-film-poster { width: 78px; }
+}
+
+/* Reserve a separate row for the architecture on phones and portrait tablets. */
+@media (max-width: 740px), (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .sunrise-hero {
+    min-height: min(calc(100svh - var(--masthead-height)), 96vw + 460px);
+    grid-template-rows: auto 1fr auto;
+  }
+  .sunrise-content {
+    grid-area: 1 / 1;
+    text-align: center;
+    padding: clamp(26px, 4.3svh, 56px) 0 16px;
+  }
+  .sunrise-eyebrow { justify-content: center; gap: 12px; margin-bottom: 16px; }
+  .sunrise-eyebrow::after { content: ""; }
+  .sunrise-eyebrow::before, .sunrise-eyebrow::after { width: 24px; }
+  .sunrise-content h1 { font-size: clamp(50px, 16.4vw, 84px); margin: 0; }
+  .sunrise-description { margin-top: 21px; font-size: clamp(13px, 3.7vw, 16px); }
+  .sunrise-actions { margin: 22px auto 0; width: min(100%, 392px); }
+  .sunrise-actions button { font-size: clamp(12px, 3.35vw, 14px); min-height: 49px; }
+  .sunrise-visual { grid-area: 2 / 1; min-height: 68vw; }
+  .sunrise-villas { left: -2%; height: 100%; }
+  .sunrise-sky { background: radial-gradient(ellipse at 78% 55%, #f8cc8d40, transparent 55%), var(--paper); }
+  .sunrise-edge { background: linear-gradient(180deg, var(--paper), transparent 14%, transparent 92%, var(--paper)); }
+  .fallback-sun { left: 70%; top: 5%; width: 13vw; }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .sunrise-content { padding-block: 29px 10px; }
+  .sunrise-content h1 { font-size: 78px; }
+  .sunrise-bottom { padding-block: 14px; }
+}
+
+@media (max-width: 800px) {
+  :root { --masthead-height: 80px; }
+  .sunrise-header { grid-template-columns: 1fr auto auto; gap: 16px; }
+  .sunrise-brand { font-size: 28px; }
+  .brand-byline { font-size: 6px; }
+  .developer-brand img { width: 44px; height: 44px; }
+  .sunrise-navigation { display: none; }
+  .sunrise-header .menu-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    gap: 6px;
+    background: none;
+    border: 0;
+  }
+  .sunrise-header .menu-button span { width: 23px; height: 1.5px; background: var(--ink); }
+  .menu-button[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .menu-button[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  .mobile-nav:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .mobile-nav :is(a, button) { justify-content: center; }
+  .sunrise-film { gap: 12px; font-size: 20px; }
+  .sunrise-film small { font-size: 9px; margin-top: 6px; letter-spacing: .08em; }
+  .sunrise-film-poster { width: 72px; }
+  .scene-controls { gap: 5px; }
+  .scene-controls button { width: 44px; border-radius: 50%; border: 1px solid #bdbca8; }
+  .scene-controls button span { display: none; }
+}
+@media (max-width: 380px) {
+  .sunrise-header.wrap, .sunrise-hero .wrap { width: calc(100% - 32px); }
+  .sunrise-actions { gap: 8px; }
+  .sunrise-actions button { gap: 6px; padding-inline: 4px; }
+  .sunrise-actions svg { width: 16px; height: 16px; }
+  .sunrise-film { gap: 9px; font-size: 18px; }
+  .sunrise-film small { font-size: 8px; }
+  .sunrise-film-poster { width: 60px; }
+}
+@media (max-width: 600px) and (max-height: 740px) {
+  :root { --masthead-height: 70px; }
+  .sunrise-content { padding-block: 18px 9px; }
+  .sunrise-eyebrow { margin-bottom: 12px; }
+  .sunrise-content h1 { font-size: min(15vw, 8.3svh); }
+  .sunrise-description { margin-top: 18px; }
+  .sunrise-actions { margin-top: 16px; }
+  .sunrise-actions button { min-height: 47px; }
+  .sunrise-bottom { padding-block: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sunrise-film:hover img, .sunrise-actions button:active { transform: none; }
+}

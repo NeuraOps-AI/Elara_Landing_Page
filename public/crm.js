@@ -322,7 +322,8 @@ function openLead(lead, trigger) {
   phone.href = `tel:${String(lead.phone || '').replace(/[^+\d]/g, '')}`;
   phone.querySelector('span').textContent = lead.phone || 'No phone provided';
   const email = byId('detail-email');
-  email.href = `mailto:${encodeURIComponent(lead.email || '')}`;
+  if (lead.email) email.href = `mailto:${encodeURIComponent(lead.email)}`;
+  else email.removeAttribute('href');
   email.querySelector('span').textContent = lead.email || 'No email provided';
   byId('detail-interest').textContent = lead.interest || 'General enquiry';
   byId('detail-documents').textContent = documents(lead).map(doc => DOC_NAMES[doc]).join(' & ') || 'No documents requested';

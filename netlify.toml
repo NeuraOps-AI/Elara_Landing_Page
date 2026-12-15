@@ -8,7 +8,7 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  included_files = ["public/index.html", "public/crm.html", "public/crm-login.html", "private/*.pdf", "!public/assets/**", "!public/fonts/**", "!public/vendor/**", "!public/*.js", "!public/*.css", "!data/**", "!.env*", "!output/**", "!tmp/**", "!.netlify/elara-dev/**"]
+  included_files = ["landingpage/index.html", "public/crm.html", "public/crm-login.html", "private/*.pdf", "!public/assets/**", "!public/fonts/**", "!landingpage/vendor/**", "!landingpage/*.js", "!landingpage/*.css", "!public/*.js", "!public/*.css", "!data/**", "!.env*", "!output/**", "!tmp/**", "!.netlify/elara-dev/**"]
 
 [[headers]]
   for = "/*"

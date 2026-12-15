@@ -61,51 +61,6 @@ button, input, select, textarea { font-family: var(--sans); }
 .button { min-height: 52px; font-size: 12px; font-weight: 500; letter-spacing: .025em; border-radius: 2px; padding-inline: 23px; }
 .round-button { width: 46px; height: 46px; }
 
-/* The wordmark remains distinct from the editorial display typography. */
-.sunrise-header { height: 132px; gap: 38px; }
-.sunrise-brand { width: 154px; }
-.brand-name { font-family: var(--serif); font-size: 47px; font-weight: 500; letter-spacing: .105em; }
-.brand-sun { height: 38px; width: 87px; stroke-width: 1.15; }
-.brand-byline { font-family: var(--sans); font-size: 7px; letter-spacing: .29em; margin-top: 6px; }
-.sunrise-navigation { gap: 32px; border-left: none; padding-left: 0; }
-.sunrise-navigation a { font-size: 12px; font-weight: 400; letter-spacing: .025em; padding-block: 16px; color: #555b50; }
-.sunrise-navigation a.current { font-weight: 500; }
-.sunrise-navigation a::after { bottom: 7px; height: 1px; }
-.developer-brand img { width: 67px; height: 64px; }
-
-/* A measured left margin and a lighter, larger two-line opening. */
-.sunrise-hero { min-height: max(800px, calc(100svh - 132px)); height: auto; max-height: none; }
-.sunrise-content { padding-top: 52px; padding-bottom: 120px; }
-.sunrise-copy { width: 610px; max-width: 47%; }
-.sunrise-eyebrow { font-size: 10px; letter-spacing: .16em; font-weight: 500; line-height: 1.6; gap: 14px; margin-bottom: 28px; color: #72684f; }
-.sunrise-eyebrow > span { width: 27px; background: #b49a6b; }
-.sunrise-content h1 { font-family: var(--serif); font-size: clamp(68px, 6.4vw, 108px); font-weight: 400; line-height: .97; letter-spacing: -.045em; max-width: 640px; }
-.sunrise-content h1 em { display: inline-block; font-size: 1em; font-weight: 400; line-height: 1.04; white-space: nowrap; padding-right: .08em; margin-top: .04em; color: #a07839; }
-.sunrise-content .sunrise-rule { width: 42px; height: 1px; background: #aa8c58; margin: 28px 0 24px; }
-.sunrise-description { font-size: 15px; font-weight: 400; letter-spacing: .005em; line-height: 1.85; color: #646657; }
-.sunrise-offer { width: 365px; max-width: 100%; margin-top: 30px; padding: 23px 0 22px; border: 0; border-top: 1px solid #baa0746e; border-bottom: 1px solid #baa0746e; border-radius: 0; box-shadow: none; background: transparent; }
-.offer-eyebrow { font-family: var(--sans); font-size: 9px; letter-spacing: .16em; line-height: 1.5; font-weight: 500; color: #8b7049; margin-bottom: 10px; }
-.offer-price { font-family: var(--serif); font-size: 64px; font-weight: 400; line-height: .95; letter-spacing: -.035em; color: #294936; }
-.offer-price small { font-size: .47em; font-weight: 400; letter-spacing: -.02em; margin-left: .05em; }
-.offer-regular { font-size: 13px; margin-top: 11px; color: #777366; line-height: 1.6; }
-.offer-regular del { margin-left: 8px; text-decoration-color: #a99170; }
-.offer-qualifier { margin-top: 17px; padding-top: 0; border: 0; gap: 10px; }
-.offer-qualifier > svg { width: 22px; height: 22px; color: #a58b5f; stroke-width: 1.25; }
-.offer-qualifier p { font-size: 13px; line-height: 1.65; color: #777267; }
-.offer-qualifier strong { font-weight: 600; color: #52604c; }
-.sunrise-actions { margin-top: 26px; gap: 20px; flex-wrap: wrap; max-width: 100%; }
-.sunrise-primary, .sunrise-secondary { font-family: var(--sans); font-size: 11px; letter-spacing: .025em; font-weight: 500; min-height: 52px; border-radius: 2px; padding: 15px 20px; gap: 18px; line-height: 1.4; }
-.sunrise-primary { background: #254d37; border-color: #254d37; box-shadow: none; }
-.sunrise-secondary { padding: 13px 0; min-height: 48px; border: 0; border-bottom: 1px solid #9aab98; background: transparent; }
-.sunrise-secondary:hover { background: transparent; }
-.sunrise-primary svg, .sunrise-secondary svg { width: 16px; height: 16px; }
-.sunrise-bottom { bottom: 30px; }
-.sunrise-scroll { font-size: 9px; letter-spacing: .14em; color: #74775e; }
-.sunrise-scroll > span { width: 34px; height: 34px; border-color: #bac0ac; }
-.scene-controls { font-size: 10px; gap: 17px; }
-.scene-controls button { font-size: 10px; }
-.sunrise-waves { opacity: .5; }
-
 /* Keep the same visual cadence throughout the collection and enquiry pages. */
 .section-heading { padding-inline: 0; gap: 60px; margin-bottom: 42px; }
 .section-heading h2, .location-copy h2 { font-size: clamp(50px, 4.5vw, 76px); font-weight: 400; line-height: 1.02; letter-spacing: -.035em; }
@@ -137,9 +92,9 @@ button, input, select, textarea { font-family: var(--sans); }
 .download-grid { gap: 25px; }
 .download-card { border: 1px solid #d9ceb8; border-radius: 3px; background: #f8f1e6; padding: 35px 30px; box-shadow: none; grid-template-columns: 34px 1fr 40px; gap: 24px; }
 .download-card:hover, .price-card:hover { background: #f1e8d8; box-shadow: none; }
-.download-card h3 { font-family: var(--serif); font-size: 36px; font-weight: 400; letter-spacing: -.025em; line-height: 1.08; }
+.download-card-title { font-family: var(--serif); font-size: 36px; font-weight: 400; letter-spacing: -.025em; line-height: 1.08; }
 .download-card .eyebrow { color: #8f7d59; font-size: 9px; letter-spacing: .13em; }
-.download-card p { font-size: 13px; color: #727264; }
+.download-card-description { font-size: 13px; color: #727264; }
 .doc-icon { width: 32px; }
 .doc-icon svg { width: 31px; height: 34px; color: #9f8657; }
 .document-meta { font-size: 9px; letter-spacing: .055em; color: #8a8272; flex-wrap: wrap; }
@@ -171,69 +126,20 @@ button, input, select, textarea { font-family: var(--sans); }
 .footer-bottom > button { font-size: 11px; }
 .footer-disclaimer { font-size: 10px; color: #8a8375; line-height: 1.9; max-width: 1100px; }
 
-@media (min-width: 1700px) {
-  .sunrise-hero { min-height: 860px; }
-  .sunrise-content { padding-top: 58px; }
-  .sunrise-copy { width: 640px; max-width: 47%; }
-  .sunrise-description { font-size: 16px; }
-  .sunrise-offer { margin-top: 33px; width: 375px; }
-}
 @media (max-width: 1150px) {
   .wrap { width: calc(100% - 88px); }
-  .sunrise-header { height: 118px; gap: 28px; }
-  .sunrise-brand { width: 137px; }
-  .brand-name { font-size: 42px; }
-  .sunrise-navigation { gap: 24px; }
-  .sunrise-navigation a { font-size: 11px; }
-  .sunrise-hero { height: auto; min-height: 780px; }
-  .sunrise-content { padding-top: 46px; }
-  .sunrise-content h1 { font-size: clamp(58px, 6.5vw, 76px); }
-  .sunrise-copy { max-width: 47%; }
-  .sunrise-eyebrow { font-size: 8px; letter-spacing: .11em; gap: 10px; margin-bottom: 24px; }
-  .sunrise-eyebrow > span { width: 20px; }
-  .sunrise-description { font-size: 14px; }
-  .sunrise-offer { margin-top: 25px; width: 330px; padding-block: 22px; }
-  .offer-price { font-size: 59px; }
-  .sunrise-actions { gap: 12px 18px; margin-top: 23px; }
-  .sunrise-primary, .sunrise-secondary { font-size: 10px; gap: 12px; }
-  .sunrise-primary { padding-inline: 17px; }
   .location-grid { gap: 55px; }
   .gallery-primary { height: 600px; }
   .gallery-aside figure { height: 350px; }
   .gallery-note { padding: 25px; }
   .download-card { padding: 30px 24px; gap: 16px; grid-template-columns: 28px 1fr 34px; }
   .download-card > .round-button { width: 34px; height: 34px; }
-  .download-card h3 { font-size: 32px; }
+  .download-card-title { font-size: 32px; }
   .enquiry-intro { padding: 48px 38px; }
   .enquiry-form-panel { padding: 48px 34px; }
 }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 48px); }
-  .sunrise-header { height: 110px; gap: 22px; }
-  .sunrise-brand { width: 124px; }
-  .brand-name { font-size: 38px; }
-  .brand-sun { height: 33px; width: 78px; }
-  .brand-byline { font-size: 6px; }
-  .sunrise-navigation { gap: 16px; }
-  .sunrise-navigation a { font-size: 10px; }
-  .developer-brand img { width: 53px; height: 51px; }
-  .sunrise-hero { min-height: 790px; }
-  .sunrise-copy { max-width: 48%; }
-  .sunrise-content { padding-top: 40px; }
-  .sunrise-content h1 { font-size: clamp(45px, 6.5vw, 58px); letter-spacing: -.04em; }
-  .sunrise-eyebrow { font-size: 7px; letter-spacing: .08em; gap: 8px; }
-  .sunrise-eyebrow > span { width: 16px; }
-  .sunrise-content .sunrise-rule { margin: 25px 0 21px; }
-  .sunrise-offer { padding-block: 20px; }
-  .offer-price { font-size: 56px; }
-  .offer-regular { font-size: 13px; }
-  .offer-qualifier p { font-size: 13px; }
-  .offer-qualifier > svg { display: none; }
-  .sunrise-actions { flex-direction: column; align-items: flex-start; width: 100%; gap: 7px; }
-  .sunrise-primary, .sunrise-secondary { font-size: 11px; justify-content: space-between; }
-  .sunrise-primary { width: 100%; min-height: 49px; }
-  .sunrise-secondary { padding-inline: 0; min-height: 43px; }
-  .scene-controls button { font-size: 9px; }
   .section-space { margin-top: 85px; }
   .section-heading { gap: 30px; margin-bottom: 32px; }
   .section-heading h2, .location-copy h2 { font-size: 53px; }
@@ -259,36 +165,6 @@ button, input, select, textarea { font-family: var(--sans); }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 44px); }
-  .sunrise-header { height: 104px; gap: 22px; }
-  .sunrise-navigation { display: none; }
-  .sunrise-brand { width: 119px; }
-  .brand-name { font-size: 37px; }
-  .brand-sun { height: 31px; width: 72px; }
-  .brand-byline { font-size: 6px; letter-spacing: .25em; }
-  .developer-brand img { width: 49px; height: 47px; }
-  .sunrise-hero { height: auto; min-height: 0; max-height: none; }
-  .sunrise-content { padding-top: 30px; padding-bottom: 440px; }
-  .sunrise-copy { width: 100%; max-width: 100%; }
-  .sunrise-content h1 { font-size: clamp(57px, 13.9vw, 78px); line-height: .97; letter-spacing: -.045em; }
-  .sunrise-eyebrow { font-size: 8px; letter-spacing: .12em; gap: 11px; margin-bottom: 24px; }
-  .sunrise-eyebrow > span { width: 22px; }
-  .sunrise-content .sunrise-rule { margin: 25px 0 20px; }
-  .sunrise-description { font-size: 14px; line-height: 1.8; }
-  .sunrise-offer { width: 100%; max-width: 355px; margin-top: 27px; padding-block: 21px; }
-  .offer-eyebrow { font-size: 9px; margin-bottom: 9px; }
-  .offer-price { font-size: 60px; }
-  .offer-regular { font-size: 13px; }
-  .offer-qualifier p { font-size: 13px; }
-  .offer-qualifier > svg { display: block; }
-  .sunrise-actions { margin-top: 24px; flex-direction: row; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .sunrise-primary, .sunrise-secondary { flex: initial; font-size: 11px; min-height: 49px; padding-block: 13px; }
-  .sunrise-primary { width: auto; padding-inline: 18px; }
-  .sunrise-secondary { min-height: 43px; padding-inline: 0; }
-  .sunrise-villas { bottom: 67px; }
-  .sunrise-bottom { width: calc(100% - 44px); bottom: 22px; }
-  .sunrise-scroll { font-size: 0; }
-  .scene-controls { gap: 13px; }
-  .scene-controls button { font-size: 9px; }
   .section-space { margin-top: 70px; }
   .architecture, .downloads { padding-inline: 0; }
   .section-heading { display: block; padding-inline: 0; margin-bottom: 30px; }
@@ -318,9 +194,9 @@ button, input, select, textarea { font-family: var(--sans); }
   .download-card { display: grid; grid-template-columns: 26px 1fr 34px; gap: 16px; padding: 27px 21px; }
   .download-card > .doc-icon { width: 26px; height: 36px; }
   .doc-icon svg { width: 26px; height: 30px; }
-  .download-card h3 { font-size: 30px; margin: 12px 0; }
+  .download-card-title { font-size: 30px; margin: 12px 0; }
   .download-card .eyebrow { font-size: 8px; }
-  .download-card p { font-size: 13px; line-height: 1.8; }
+  .download-card-description { font-size: 13px; line-height: 1.8; }
   .download-card > .round-button { width: 34px; height: 34px; }
   .document-meta { font-size: 8px; line-height: 1.7; gap: 5px; margin-top: 22px; }
   .enquiry-section { margin-top: 70px; border-radius: 3px; }
@@ -349,14 +225,151 @@ button, input, select, textarea { font-family: var(--sans); }
   .footer-disclaimer { font-size: 9px; }
 }
 @media (max-width: 380px) {
-  .sunrise-content h1 { font-size: 54px; }
-  .sunrise-eyebrow { font-size: 7px; }
-  .sunrise-actions { gap: 10px; }
-  .sunrise-primary, .sunrise-secondary { font-size: 10px; gap: 12px; }
-  .sunrise-primary { padding-inline: 14px; }
   .download-card { grid-template-columns: 1fr 32px; }
   .download-card > .doc-icon { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sunrise-primary:hover, .sunrise-secondary:hover, .download-card:hover { transform: none; }
+  .download-card:hover { transform: none; }
+}
+
+/* Contact enquiry */
+.contact-dialog {
+  width: min(490px, calc(100vw - 32px));
+  padding: clamp(22px, 5.5vw, 39px);
+  color: #244836;
+  background: #fcf8ee;
+  border: 1px solid #d9cbb3;
+  border-radius: 5px;
+  box-shadow: 0 24px 70px #142d2655;
+}
+.contact-dialog::backdrop { background: #172d24ae; backdrop-filter: blur(4px); }
+.contact-dialog h2 {
+  margin-right: 35px;
+  font: 500 clamp(31px, 8.2vw, 40px)/1.08 var(--serif);
+  text-wrap: balance;
+  letter-spacing: -.025em;
+}
+.contact-dialog h2:focus { outline: none; }
+.contact-dialog .dialog-close { width: 44px; height: 44px; top: 14px; right: 14px; color: #244836; border-color: #c9bda6; background: #fcf8ee; }
+.contact-dialog .form-description { margin-top: 10px; color: #425344; }
+.contact-dialog .enquiry-form { gap: 13px 13px; margin-top: 22px; }
+.contact-dialog form[hidden] { display: none; }
+.contact-dialog .field { gap: 6px; }
+.contact-dialog .field label { color: #3f5043; font-size: 12px; font-weight: 600; }
+.contact-dialog .field input {
+  min-height: 46px;
+  padding: 8px 10px;
+  color: #263c30;
+  background: #fffaf3;
+  border-color: #bdb49e;
+}
+.contact-dialog .consent { color: #425344; font-size: 12px; }
+.contact-dialog .consent input { width: 17px; height: 17px; margin-top: 2px; accent-color: #244836; }
+.contact-dialog .enquiry-form .button {
+  justify-content: center;
+  gap: 16px;
+  min-height: 50px;
+  padding-block: 12px;
+  border-radius: 4px;
+  background: var(--forest);
+  font-size: 13px;
+  font-weight: 600;
+}
+.contact-dialog .enquiry-form .button:hover { background: #143825; transform: none; }
+.contact-privacy { display: grid; justify-items: start; gap: 4px; }
+.contact-text-link {
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  color: #244836;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-privacy .contact-text-link { margin-left: 26px; min-height: 24px; }
+.contact-confirmation p { margin: 12px 0; font-size: 14px; color: #425344; }
+.contact-confirmation a:not([hidden]) { display: flex; gap: 8px; align-items: center; width: fit-content; margin-bottom: 14px; }
+.contact-confirmation svg { width: 16px; height: 16px; }
+
+.project-film {
+  display: grid;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 3px;
+  color: #faf2e5;
+  background: #244836;
+}
+.project-film--signature {
+  grid-template-columns: 1.5fr minmax(240px, .9fr);
+  align-items: center;
+  margin-top: 32px;
+}
+.project-film__still {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #294035;
+}
+.project-film__still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform .35s ease;
+}
+.project-film:hover .project-film__still img { transform: scale(1.035); }
+.project-film__play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #172e25e8;
+  border: 1px solid #f6e9d2cc;
+}
+.project-film__play svg { width: 21px; height: 21px; margin-left: 2px; }
+.project-film__detail { display: grid; gap: 8px; padding: clamp(20px, 3.2vw, 48px); }
+.project-film__detail strong { font: 500 clamp(29px, 3.6vw, 55px)/1.05 var(--serif); }
+.project-film__detail > span:last-child { font-size: 12px; color: #e3ddc7; }
+.project-film__meta { color: #ecd6ac; font-size: 10px; letter-spacing: .09em; font-weight: 600; }
+
+.location-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(36px, 6vw, 90px); }
+.location-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(10px, 2vw, 24px); }
+.location-media .map-preview,
+.project-film--site .project-film__still { height: auto; aspect-ratio: 9 / 16; }
+.location-media .map-preview > span { inset: auto 8px 8px; justify-content: center; gap: 6px; font-size: 11px; padding: 12px 6px; }
+.location-media .map-preview > span > svg:last-child { margin-left: 0; width: 15px; height: 15px; }
+.project-film--site .project-film__detail { padding: 13px; gap: 6px; }
+.project-film--site .project-film__detail strong { font-size: clamp(23px, 2.4vw, 33px); }
+.project-film--site .project-film__play { width: 43px; height: 43px; }
+.location-contact { display: flex; width: 100%; margin-top: 10px; padding: 10px 13px; font-size: 12px; }
+.location-contact svg { width: 15px; height: 15px; }
+.download-card-title { display: block; margin: 0 0 10px; }
+.download-card-description { display: block; }
+
+.media-dialog .film-video { max-height: calc(100dvh - 105px); object-fit: contain; }
+.media-dialog--portrait { width: min(calc(100vw - 32px), calc((100dvh - 116px) * 9 / 16)); }
+.media-caption a { text-decoration: underline; }
+.privacy-dialog h2 { margin-top: 0; }
+.privacy-dialog p { color: #425344; }
+
+@media (max-width: 800px) {
+  .location-grid { grid-template-columns: 1fr; }
+  .location-media { max-width: 580px; }
+}
+@media (max-width: 600px) {
+  .contact-dialog .enquiry-form { grid-template-columns: minmax(0, 1fr); }
+  .contact-dialog .field input { font-size: 16px; }
+  .project-film--signature { grid-template-columns: minmax(0, 1fr); margin-top: 23px; }
+  .project-film--site .project-film__meta { font-size: 9px; letter-spacing: .035em; }
+  .project-film--site .project-film__detail > span:last-child { font-size: 11px; }
+  .location-media .location-contact { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-film__still img { transition: none; }
+  .project-film:hover .project-film__still img { transform: none; }
 }

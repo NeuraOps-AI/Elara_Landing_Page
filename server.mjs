@@ -73,9 +73,12 @@ function validateEnquiry(input) {
   const interest = text(input.interest);
   const message = text(input.message);
   const source = text(input.source) || 'Website enquiry';
-  const document = input.document;
+  const document = input.document === undefined ? '' : input.document;
   if (name.length < 2 || name.length > 100) fields.name = 'Enter your full name (2–100 characters).';
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fields.email = 'Enter a valid email address.';
+  if ((input.email !== undefined && typeof input.email !== 'string')
+    || (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)))) {
+    fields.email = 'Enter a valid email address.';
+  }
   const digits = phone.replace(/\D/g, '');
   if (!/^\+?[\d\s().-]+$/.test(phone) || digits.length < 10 || digits.length > 15 || phone.length > 30) {
     fields.phone = 'Enter a valid phone number with 10–15 digits.';
@@ -83,10 +86,11 @@ function validateEnquiry(input) {
   if (interest.length > 120) fields.interest = 'Keep the interest below 120 characters.';
   if (message.length > 2000) fields.message = 'Keep your message below 2,000 characters.';
   if (source.length > 120) fields.source = 'Invalid enquiry source.';
-  if (!['brochure', 'price-sheet', 'both'].includes(document)) fields.document = 'Select a brochure or price sheet.';
+  if (!['', 'brochure', 'price-sheet', 'both'].includes(document)) fields.document = 'Select a brochure or price sheet.';
   if (input.consent !== true) fields.consent = 'Please agree to be contacted about your enquiry.';
   if (Object.keys(fields).length) throw error(422, 'Please check the highlighted details.', fields);
-  return { name, email, phone, interest, message, source, requestedDocuments: document === 'both' ? ['brochure', 'price-sheet'] : [document] };
+  const requestedDocuments = document === 'both' ? ['brochure', 'price-sheet'] : [document].filter(Boolean);
+  return { name, email, phone, interest, message, source, requestedDocuments };
 }
 
 function checkRequestOrigin(req, siteOrigin) {
@@ -197,10 +201,12 @@ async function streamFile(req, res, filename, type, headers = {}) {
 
 /** Shared request handler for the local server and Netlify Functions. */
 export async function createElaraHandler({
-  publicDir = path.join(ROOT, 'public'), dataDir = path.join(ROOT, 'data'), documentsDir = path.join(ROOT, 'private'),
+  publicDir, landingDir = publicDir ?? path.join(ROOT, 'landingpage'),
+  dataDir = path.join(ROOT, 'data'), documentsDir = path.join(ROOT, 'private'),
   crmPassword = process.env.CRM_PASSWORD, authNow = Date.now,
   databaseStore, authStore, siteOrigin, storageName = 'local',
 } = {}) {
+  const sharedDir = publicDir ?? path.join(ROOT, 'public');
   const store = databaseStore || await createFileStore(path.join(dataDir, 'leads.json'), { version: 1, leads: [], grants: [] }, {
     validate(saved) {
       if (saved?.version !== 1 || !Array.isArray(saved.leads) || !Array.isArray(saved.grants)) throw new Error('Unsupported leads database format.');
@@ -248,7 +254,7 @@ export async function createElaraHandler({
           res.writeHead(308, { Location: '/CRM/112026' }); res.end(); return;
         }
         const page = await crmAuth.authenticated(req) ? 'crm.html' : 'crm-login.html';
-        await streamFile(req, res, path.join(publicDir, page), TYPES['.html'], { 'Cache-Control': 'private, no-store' });
+        await streamFile(req, res, path.join(sharedDir, page), TYPES['.html'], { 'Cache-Control': 'private, no-store' });
         return;
       }
 
@@ -341,8 +347,10 @@ export async function createElaraHandler({
       if (!['GET', 'HEAD'].includes(method)) throw error(405, 'Method not allowed.');
       try {
         const target = pathname === '/' ? 'index.html' : pathname.slice(1);
-        const filename = path.resolve(publicDir, target);
-        const relative = path.relative(path.resolve(publicDir), filename);
+        const isSharedFile = /^(?:assets\/|fonts\/|crm(?:-login)?\.(?:css|js)$)/i.test(target);
+        const staticDir = isSharedFile ? sharedDir : landingDir;
+        const filename = path.resolve(staticDir, target);
+        const relative = path.relative(staticDir, filename);
         // Dashboard HTML is served only through the authenticated route, even
         // with alternate casing on Windows or percent-encoded static paths.
         if (['crm.html', 'crm-login.html'].includes(relative.toLowerCase())) throw error(404, 'Page not found.');

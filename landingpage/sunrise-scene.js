@@ -9,13 +9,11 @@ const canvas = document.querySelector('#sunrise-canvas');
 const image = document.querySelector('.sunrise-villas');
 const replayButton = document.querySelector('#replay-sunrise');
 const motionButton = document.querySelector('#toggle-motion');
-const status = document.querySelector('#scene-status');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 if (hero && canvas && image) {
   startScene().catch(() => {
     hero.dataset.sceneReady = 'false';
-    if (status) status.textContent = 'A quieter kind of morning';
     for (const button of [replayButton, motionButton]) {
       if (button) { button.hidden = true; button.style.display = 'none'; }
     }
@@ -189,7 +187,6 @@ async function startScene() {
   let pointerY = 0;
   let driftX = 0;
   let driftY = 0;
-  let completed = false;
   let atmosphereStep = -1;
   const duration = 16;
 
@@ -200,7 +197,6 @@ async function startScene() {
       const label = motionButton.querySelector('[data-motion-label]');
       if (label) label.textContent = paused ? 'Play motion' : 'Pause motion';
     }
-    if (status) status.textContent = paused ? 'Morning, at your pace' : elapsed < duration ? 'Sunrise in motion' : 'A little sun. A gentle breeze.';
     hero.dataset.motion = paused ? 'paused' : 'playing';
   }
 
@@ -301,7 +297,6 @@ async function startScene() {
     driftX += (pointerX - driftX) * 0.035;
     driftY += (pointerY - driftY) * 0.035;
     render();
-    if (elapsed === duration && !completed) { completed = true; syncButtons(); }
     frame = requestAnimationFrame(tick);
   }
 
@@ -321,7 +316,6 @@ async function startScene() {
   }
   function replay() {
     elapsed = 0;
-    completed = false;
     villaMaterial.uniforms.uWind.value = 1;
     setPaused(false);
     render();
@@ -369,7 +363,6 @@ async function startScene() {
     contextLost = true;
     suspend();
     hero.dataset.sceneReady = 'false';
-    if (status) status.textContent = 'A quieter kind of morning';
     for (const button of [replayButton, motionButton]) {
       if (button) { button.hidden = true; button.style.display = 'none'; }
     }
