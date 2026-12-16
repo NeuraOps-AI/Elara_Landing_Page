@@ -15,9 +15,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='23' fill='%23304b40'/%3E%3Ctext x='40' y='57' text-anchor='middle' fill='%23f4f0e8' font-family='Georgia' font-size='52'%3EE%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css?v=4">
   <link rel="stylesheet" href="/sections.css?v=4">
-  <link rel="stylesheet" href="/sunrise.css?v=9">
+  <link rel="stylesheet" href="/sunrise.css?v=10">
   <link rel="stylesheet" href="/morning.css?v=4">
-  <link rel="stylesheet" href="/luxury.css?v=4">
+  <link rel="stylesheet" href="/luxury.css?v=5">
   <link rel="preload" as="image" href="/assets/villa-sunrise.png">
   <link rel="preload" as="font" href="/fonts/cormorant-garamond-latin.woff2" type="font/woff2" crossorigin>
   <script defer src="/app.js?v=6"></script>
@@ -27,6 +27,9 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Bootstrap Icons, see vendor/bootstrap-icons.LICENSE.txt -->
+    <symbol id="whatsapp" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></symbol>
+    <symbol id="envelope" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
@@ -51,7 +54,12 @@
       <a href="#location">The Address</a>
       <button type="button" data-contact="contact" data-source="Main navigation" aria-haspopup="dialog">Enquire <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </nav>
-    <button class="developer-brand" type="button" data-contact="contact" data-source="Developer logo" aria-haspopup="dialog" aria-label="Contact Grupe Nayan"><img src="/assets/grupe-nayan-logo.png" alt="Grupe Nayan" width="80" height="68"></button>
+    <div class="header-contact-group">
+      <a class="whatsapp-button" href="https://wa.me/919063967788" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ELARA at +91 90639 67788">
+        <svg class="contact-icon" aria-hidden="true"><use href="#whatsapp"/></svg><span>WhatsApp</span>
+      </a>
+      <button class="developer-brand" type="button" data-contact="contact" data-source="Developer logo" aria-haspopup="dialog" aria-label="Contact Grupe Nayan"><img src="/assets/grupe-nayan-logo.png" alt="Grupe Nayan" width="80" height="68"></button>
+    </div>
     <button class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
   </header>
   <nav id="mobile-nav" class="mobile-nav wrap" aria-label="Mobile navigation" hidden>
@@ -183,7 +191,21 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer wrap"><div class="footer-main"><a href="#" class="footer-brand"><img src="/assets/elara-logo-copper.png" alt="ELARA" width="130" height="92"></a><p>A life in a<br>different light.</p><div class="developer"><span>A DEVELOPMENT BY</span><img src="/assets/grupe-nayan-logo.png" alt="Grupe Nayan" width="120" height="100"></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> ELARA · Grupe Nayan</span><button data-privacy>Privacy & enquiry details</button><a href="#" class="back-top">Back to top ↑</a></div><p class="footer-disclaimer">Project visuals are artist’s impressions. Specifications, availability, and prices are subject to confirmation by the sales team. Corporate office: 4th Floor, Plot No. 232, Beside SBI Bank, Nagarjuna Sagar Road, Hastinapuram, Hyderabad 500070.</p></footer>
+  <footer class="site-footer wrap">
+    <div class="footer-main">
+      <a href="#" class="footer-brand"><img src="/assets/elara-logo-copper.png" alt="ELARA" width="130" height="92"></a>
+      <p>A life in a<br>different light.</p>
+      <address class="direct-contact">
+        <a href="https://wa.me/919063967788" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ELARA at +91 90639 67788">
+          <svg class="contact-icon" aria-hidden="true"><use href="#whatsapp"/></svg>+91 90639 67788
+        </a>
+        <a href="mailto:info@elaravillas.com"><svg class="contact-icon" aria-hidden="true"><use href="#envelope"/></svg>info@elaravillas.com</a>
+      </address>
+      <div class="developer"><span>A DEVELOPMENT BY</span><img src="/assets/grupe-nayan-logo.png" alt="Grupe Nayan" width="120" height="100"></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> ELARA · Grupe Nayan</span><button data-privacy>Privacy &amp; enquiry details</button><a href="#" class="back-top">Back to top ↑</a></div>
+    <p class="footer-disclaimer">Project visuals are artist’s impressions. Specifications, availability, and prices are subject to confirmation by the sales team. Corporate office: 4th Floor, Plot No. 232, Beside SBI Bank, Nagarjuna Sagar Road, Hastinapuram, Hyderabad 500070.</p>
+  </footer>
 
   <dialog id="contact-dialog" class="enquiry-dialog contact-dialog" aria-labelledby="contact-heading" aria-describedby="contact-description">
     <button class="dialog-close" type="button" data-close aria-label="Close enquiry"><svg aria-hidden="true"><use href="#close"/></svg></button>
@@ -204,13 +226,17 @@
       <a id="contact-brochure" class="contact-text-link" download hidden>Download the ELARA brochure <svg aria-hidden="true"><use href="#download"/></svg></a>
       <button type="button" class="contact-text-link" id="contact-reset">Make another enquiry</button>
     </div>
+    <div class="direct-contact">
+      <a href="https://wa.me/919063967788" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp</a>
+      <a href="mailto:info@elaravillas.com"><svg class="contact-icon" aria-hidden="true"><use href="#envelope"/></svg>Email us</a>
+    </div>
   </dialog>
   <dialog id="media-dialog" class="media-dialog" aria-label="ELARA project media viewer"><button class="dialog-close" data-close aria-label="Close preview"><svg><use href="#close"/></svg></button><div id="media-content"></div></dialog>
   <dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-heading">
     <button class="dialog-close" type="button" data-close aria-label="Close privacy information"><svg aria-hidden="true"><use href="#close"/></svg></button>
     <h2 id="privacy-heading">Your enquiry details</h2>
     <p>The ELARA sales team uses the name, mobile number, and enquiry type you provide to respond to your request. If you request the brochure, your download link is available for 24 hours.</p>
-    <p>Contact the sales team to request a correction or removal of your enquiry details.</p>
+    <p>To correct or remove your enquiry details, email <a class="contact-text-link" href="mailto:info@elaravillas.com">info@elaravillas.com</a>.</p>
     <button class="button button-dark" type="button" data-close>Got it <svg aria-hidden="true"><use href="#check"/></svg></button>
   </dialog>
   <noscript><p class="noscript">Please enable JavaScript to submit an enquiry and access project downloads.</p></noscript>

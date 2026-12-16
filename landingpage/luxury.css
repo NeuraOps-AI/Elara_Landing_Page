@@ -120,7 +120,28 @@ button, input, select, textarea { font-family: var(--sans); }
 .modal-brand { font-size: 10px; letter-spacing: .13em; }
 .site-footer { padding: 60px 0 30px; }
 .footer-main { gap: 48px; }
-.footer-main > p { font-family: var(--serif); font-size: 31px; line-height: 1.15; letter-spacing: -.01em; }
+.footer-main > p { font-family: var(--serif); font-size: 31px; line-height: 1.15; letter-spacing: -.01em; color: var(--ink); }
+.contact-icon { width: 18px; height: 18px; stroke: none; fill: currentColor; }
+.direct-contact {
+  display: flex;
+  color: var(--forest);
+  font-size: 14px;
+  font-weight: 500;
+  font-style: normal;
+}
+.direct-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  transition: color .2s;
+}
+.direct-contact a:hover { color: #83591e; }
+.footer-main .direct-contact {
+  margin-left: auto;
+  flex-direction: column;
+  align-items: flex-start;
+}
 .developer > span { font-size: 9px; letter-spacing: .13em; color: #7d7b6b; }
 .footer-bottom { font-size: 11px; color: #727769; }
 .footer-bottom > button { font-size: 11px; }
@@ -137,6 +158,15 @@ button, input, select, textarea { font-family: var(--sans); }
   .download-card-title { font-size: 32px; }
   .enquiry-intro { padding: 48px 38px; }
   .enquiry-form-panel { padding: 48px 34px; }
+}
+@media (max-width: 990px) {
+  .footer-main { flex-wrap: wrap; row-gap: 18px; }
+  .footer-main .direct-contact {
+    order: 1;
+    width: 100%;
+    flex-flow: row wrap;
+    column-gap: 30px;
+  }
 }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 48px); }
@@ -218,6 +248,7 @@ button, input, select, textarea { font-family: var(--sans); }
   .enquiry-dialog .field input, .enquiry-dialog .field select, .enquiry-dialog .field textarea { font-size: 16px; }
   .site-footer { padding: 45px 0 28px; }
   .footer-main { gap: 25px; }
+  .footer-main .direct-contact { order: 0; margin: 0; }
   .footer-main > p { font-size: 27px; }
   .developer > span { font-size: 9px; }
   .footer-bottom { font-size: 10px; gap: 20px 14px; }
@@ -290,6 +321,20 @@ button, input, select, textarea { font-family: var(--sans); }
 .contact-confirmation p { margin: 12px 0; font-size: 14px; color: #425344; }
 .contact-confirmation a:not([hidden]) { display: flex; gap: 8px; align-items: center; width: fit-content; margin-bottom: 14px; }
 .contact-confirmation svg { width: 16px; height: 16px; }
+.contact-dialog .direct-contact {
+  justify-content: center;
+  gap: clamp(18px, 7vw, 40px);
+  border-top: 1px solid var(--line);
+  margin: 18px 0 -12px;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.contact-dialog .direct-contact a { gap: 8px; }
+@media (max-height: 620px) {
+  .contact-dialog .enquiry-form { margin-top: 14px; gap: 10px; }
+  .contact-dialog .direct-contact { margin-top: 12px; padding-top: 2px; }
+}
 
 .project-film {
   display: grid;

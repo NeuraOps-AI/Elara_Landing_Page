@@ -13,6 +13,14 @@ test('Netlify build keeps protected HTML, documents and local state out of the C
   await promisify(execFile)(process.execPath, ['scripts/build-netlify.mjs'], { cwd: root });
   const entries = await readdir(path.join(root, 'dist'), { recursive: true });
   assert.ok(entries.includes('index.html'));
+  const html = await readFile(path.join(root, 'dist/index.html'), 'utf8');
+  const whatsappLinks = html.match(/<a\b[^>]*\shref=["']https:\/\/wa\.me\/[\s\S]*?<\/a>/gi) ?? [];
+  assert.ok(whatsappLinks.some(link => /(?:aria-label=["'][^"']*|>[^<]*)\bWhatsApp\b/i.test(link)),
+    'Expected a WhatsApp link with visible text or an accessible label');
+  for (const link of whatsappLinks) {
+    assert.match(link, /href=["']https:\/\/wa\.me\/919063967788(?:\?[^"']*)?["']/);
+  }
+  assert.match(html, /<a\b[^>]*\shref=["']mailto:info@elaravillas\.com(?:\?[^"']*)?["']/);
   assert.ok(entries.includes('crm-login.css'));
   assert.ok(entries.includes('crm-login.js'));
   assert.ok(entries.includes('crm.js'));

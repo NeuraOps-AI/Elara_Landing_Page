@@ -30,7 +30,31 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
   background: none;
   padding: 0;
 }
-.developer-brand { justify-self: end; }
+.header-contact-group {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+}
+.whatsapp-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--forest);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest);
+  transition: background .2s, color .2s;
+}
+.whatsapp-button:hover, .whatsapp-button:focus-visible {
+  background: var(--forest);
+  color: #fffaf1;
+}
 .developer-brand img {
   object-fit: contain;
   width: clamp(48px, 4vw, 62px);
@@ -271,6 +295,7 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
 }
 @media (max-width: 990px) {
   .sunrise-navigation { gap: 20px; }
+  .whatsapp-button { padding-inline: 11px; font-size: 12px; gap: 7px; }
   .sunrise-visual { --villa-left: 44%; }
   .sunrise-actions { width: min(310px, 39vw); }
   .sunrise-actions button { gap: 8px; }
@@ -316,7 +341,8 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
 
 @media (max-width: 800px) {
   :root { --masthead-height: 80px; }
-  .sunrise-header { grid-template-columns: 1fr auto auto; gap: 16px; }
+  .sunrise-header { grid-template-columns: 1fr auto auto; gap: 12px; }
+  .header-contact-group { gap: 14px; }
   .sunrise-brand { font-size: 28px; }
   .brand-byline { font-size: 6px; }
   .developer-brand img { width: 44px; height: 44px; }
@@ -353,6 +379,11 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
   .scene-controls { gap: 5px; }
   .scene-controls button { width: 44px; border-radius: 50%; border: 1px solid #bdbca8; }
   .scene-controls button span { display: none; }
+}
+@media (max-width: 365px) {
+  .whatsapp-button { padding: 0; }
+  .whatsapp-button span { display: none; }
+  .whatsapp-button .contact-icon { width: 22px; height: 22px; }
 }
 @media (max-width: 380px) {
   .sunrise-header.wrap, .sunrise-hero .wrap { width: calc(100% - 32px); }
