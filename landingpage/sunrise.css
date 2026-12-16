@@ -156,7 +156,7 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
   grid-area: 1 / 1;
   position: relative;
   align-self: center;
-  padding-block: 42px 56px;
+  padding-block: 42px 26px;
 }
 .sunrise-eyebrow {
   display: flex;
@@ -192,7 +192,7 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
 .sunrise-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1vw, 16px);
+  gap: 8px clamp(10px, 1vw, 16px);
   margin-top: clamp(24px, 2.25vw, 36px);
   width: min(100%, clamp(310px, 31vw, 396px));
 }
@@ -211,7 +211,20 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
   line-height: 1.4;
   transition: background .2s, border-color .2s, transform .2s;
 }
-.sunrise-actions svg { width: 18px; height: 18px; stroke-width: 1.65; }
+.sunrise-actions button svg { width: 18px; height: 18px; stroke-width: 1.65; }
+.sunrise-actions .direct-contact {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  column-gap: inherit;
+  font-size: clamp(12px, 1vw, 14px);
+}
+.sunrise-actions .direct-contact a {
+  flex: 1 0 0;
+  min-width: max-content;
+  justify-content: center;
+  gap: clamp(6px, .6vw, 10px);
+}
+.sunrise-actions .contact-icon { width: 1.3em; height: 1.3em; }
 .sunrise-primary { color: #fffaf1; background: var(--forest); }
 .sunrise-secondary { color: var(--forest); background: var(--paper); }
 .sunrise-primary:hover { background: #143825; border-color: #143825; }
@@ -317,14 +330,15 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
   .sunrise-content {
     grid-area: 1 / 1;
     text-align: center;
-    padding: clamp(26px, 4.3svh, 56px) 0 16px;
+    padding: clamp(26px, 4.3svh, 56px) 0 0;
   }
   .sunrise-eyebrow { justify-content: center; gap: 12px; margin-bottom: 16px; }
   .sunrise-eyebrow::after { content: ""; }
   .sunrise-eyebrow::before, .sunrise-eyebrow::after { width: 24px; }
   .sunrise-content h1 { font-size: clamp(50px, 16.4vw, 84px); margin: 0; }
   .sunrise-description { margin-top: 21px; font-size: clamp(13px, 3.7vw, 16px); }
-  .sunrise-actions { margin: 22px auto 0; width: min(100%, 392px); }
+  .sunrise-actions { margin: 22px auto 0; width: min(100%, 392px); row-gap: 4px; }
+  .sunrise-actions .direct-contact { font-size: clamp(12px, 3.3vw, 14px); }
   .sunrise-actions button { font-size: clamp(12px, 3.35vw, 14px); min-height: 49px; }
   .sunrise-visual { grid-area: 2 / 1; min-height: 68vw; }
   .sunrise-villas { left: -2%; height: 100%; }
@@ -334,7 +348,7 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
 }
 
 @media (min-width: 601px) and (max-width: 1100px) and (max-aspect-ratio: 1/1) {
-  .sunrise-content { padding-block: 29px 10px; }
+  .sunrise-content { padding-block: 29px 0; }
   .sunrise-content h1 { font-size: 78px; }
   .sunrise-bottom { padding-block: 14px; }
 }
@@ -387,7 +401,7 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
 }
 @media (max-width: 380px) {
   .sunrise-header.wrap, .sunrise-hero .wrap { width: calc(100% - 32px); }
-  .sunrise-actions { gap: 8px; }
+  .sunrise-actions { column-gap: 8px; }
   .sunrise-actions button { gap: 6px; padding-inline: 4px; }
   .sunrise-actions svg { width: 16px; height: 16px; }
   .sunrise-film { gap: 9px; font-size: 18px; }
@@ -396,7 +410,7 @@ html{scroll-padding-top:24px}body{background:var(--paper);color:var(--ink)}body:
 }
 @media (max-width: 600px) and (max-height: 740px) {
   :root { --masthead-height: 70px; }
-  .sunrise-content { padding-block: 18px 9px; }
+  .sunrise-content { padding-block: 18px 0; }
   .sunrise-eyebrow { margin-bottom: 12px; }
   .sunrise-content h1 { font-size: min(15vw, 8.3svh); }
   .sunrise-description { margin-top: 18px; }

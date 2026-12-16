@@ -14,13 +14,15 @@ test('Netlify build keeps protected HTML, documents and local state out of the C
   const entries = await readdir(path.join(root, 'dist'), { recursive: true });
   assert.ok(entries.includes('index.html'));
   const html = await readFile(path.join(root, 'dist/index.html'), 'utf8');
+  const hero = html.match(/<section\b[^>]*class=["'][^"']*\bsunrise-hero\b[^"']*["'][^>]*>[\s\S]*?<\/section>/i)?.[0];
+  assert.ok(hero, 'Expected an opening hero section');
   const whatsappLinks = html.match(/<a\b[^>]*\shref=["']https:\/\/wa\.me\/[\s\S]*?<\/a>/gi) ?? [];
-  assert.ok(whatsappLinks.some(link => /(?:aria-label=["'][^"']*|>[^<]*)\bWhatsApp\b/i.test(link)),
-    'Expected a WhatsApp link with visible text or an accessible label');
+  assert.ok(whatsappLinks.some(link => hero.includes(link) && /(?:aria-label=["'][^"']*|>[^<]*)\bWhatsApp\b/i.test(link)),
+    'Expected a WhatsApp link with visible text or an accessible label in the hero');
   for (const link of whatsappLinks) {
     assert.match(link, /href=["']https:\/\/wa\.me\/919063967788(?:\?[^"']*)?["']/);
   }
-  assert.match(html, /<a\b[^>]*\shref=["']mailto:info@elaravillas\.com(?:\?[^"']*)?["']/);
+  assert.match(hero, /<a\b[^>]*\shref=["']mailto:info@elaravillas\.com(?:\?[^"']*)?["']/);
   assert.ok(entries.includes('crm-login.css'));
   assert.ok(entries.includes('crm-login.js'));
   assert.ok(entries.includes('crm.js'));
